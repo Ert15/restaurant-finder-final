@@ -60,7 +60,6 @@ void main() {
   });
 
   test('offline: the saved copy is returned and marked as old', () async {
-    // 1st call works and writes the cache file
     await repoFor(
       MockClient(
         (_) async => http.Response.bytes(
@@ -70,7 +69,6 @@ void main() {
         ),
       ),
     ).fetchReasstarans();
-    // 2nd call has no network
     final offline = repoFor(
       MockClient((_) async => throw const SocketException('x')),
     );

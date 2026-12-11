@@ -11,8 +11,6 @@ class AboutScreen extends StatefulWidget {
 }
 
 class _AboutScreenState extends State<AboutScreen> {
-  // The Future is created ONCE here, not inside build() - otherwise every
-  // rebuild would start a new request.
   late final Future<PackageInfo> _info = PackageInfo.fromPlatform();
 
   String get _mode {

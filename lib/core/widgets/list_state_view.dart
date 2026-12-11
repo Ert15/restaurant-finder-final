@@ -4,9 +4,6 @@ import 'package:restaurant_finder/core/widgets/empty_view.dart';
 import 'package:restaurant_finder/core/widgets/error_view.dart';
 import 'package:restaurant_finder/core/widgets/loading_view.dart';
 
-/// One widget decides which of the FOUR states to show:
-/// loading, error (with Retry), empty (with an action), data.
-/// Both lists in the app use it (R21).
 class ListStateView extends StatelessWidget {
   const ListStateView({
     super.key,

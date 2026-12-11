@@ -23,7 +23,7 @@ void main() {
     final r = ReasstaransList.fromJson({'id': '1'});
     expect(r.name, 'Неизвестное название');
     expect(r.detal, 'Нет описания');
-    expect(r.imageurl, isNull); // no more crash on json["images"][0]
+    expect(r.imageurl, isNull);
   });
 
   test('a wrong type throws FormatException naming the field', () {

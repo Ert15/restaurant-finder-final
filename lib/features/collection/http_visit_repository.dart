@@ -4,14 +4,11 @@ import 'package:restaurant_finder/core/json_fields.dart';
 import 'package:restaurant_finder/features/collection/visit.dart';
 import 'package:restaurant_finder/features/collection/visit_repository.dart';
 
-/// Talks to YOUR mock CRUD backend (MockAPI.io / Mockoon ...).
-/// GET /visits, GET /visits/:id, POST /visits (201), PUT /visits/:id, DELETE /visits/:id
 class HttpVisitRepository implements VisitRepository {
   HttpVisitRepository(this._api, {required this.basePath});
 
   final ApiClient _api;
 
-  /// e.g. "/api/v1"
   final String basePath;
 
   String get _visits => '$basePath/visits';

@@ -18,7 +18,6 @@ class AuthController extends SafeNotifier {
   bool get busy => _busy;
   ApiException? get error => _error;
 
-  /// Returns true when sign-in worked.
   Future<bool> login(String username, String password) async {
     if (_busy) return false; // a double tap sends ONE request (R26)
     _busy = true;
@@ -38,7 +37,7 @@ class AuthController extends SafeNotifier {
   }
 
   Future<void> logout() async {
-    await _store.deleteToken(); // R29
+    await _store.deleteToken();
     _signedIn = false;
     safeNotify();
   }

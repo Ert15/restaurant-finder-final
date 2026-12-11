@@ -1,4 +1,3 @@
-/// Route names are constants, never typed twice (R28).
 class Routes {
   const Routes._();
 

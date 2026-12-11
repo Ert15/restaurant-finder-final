@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// A network picture that never crashes on a missing / broken url.
 class RestaurantImage extends StatelessWidget {
   const RestaurantImage({
     super.key,

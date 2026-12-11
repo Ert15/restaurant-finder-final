@@ -1,0 +1,7 @@
+Release APK: app-arm64-v8a-release.apk (v1.0.0+1)
+Signed with the project's own release key (not the debug key).
+
+Subject: C=Unknown, ST=Unknown, L=Unknown, O=er15, OU=er15, CN=er15
+Issuer:  C=Unknown, ST=Unknown, L=Unknown, O=er15, OU=er15, CN=er15
+Valid:   2026-12-11 15:10:58 GMT .. 2054-04-28 15:10:58 GMT
+SHA-256: 32:7F:D1:75:FC:8F:44:AB:5F:59:DD:25:FC:A9:C3:54:6B:AC:4F:4E:96:C2:41:25:7A:E8:FB:A9:2F:49:A0:40

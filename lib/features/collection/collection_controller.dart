@@ -3,8 +3,6 @@ import 'package:restaurant_finder/core/state/safe_notifier.dart';
 import 'package:restaurant_finder/features/collection/visit.dart';
 import 'package:restaurant_finder/features/collection/visit_repository.dart';
 
-/// Owns loading / error / items of "My visits" (R17).
-/// The list always reflects what the SERVER answered, never a local guess (R23).
 class CollectionController extends SafeNotifier {
   CollectionController(this._repo);
 
@@ -31,7 +29,6 @@ class CollectionController extends SafeNotifier {
     safeNotify();
   }
 
-  /// Create (no id yet) or update. Throws ApiException - the screen shows it.
   Future<Visit> save(Visit visit) async {
     final isNew = visit.id == null;
     final saved = isNew ? await _repo.create(visit) : await _repo.update(visit);
@@ -42,7 +39,7 @@ class CollectionController extends SafeNotifier {
     return saved;
   }
 
-  /// The item disappears only AFTER the server said OK.
+  /// Remove the visit locally only after the server confirms deletion.
   Future<void> delete(String id) async {
     await _repo.delete(id);
     _items = _items.where((v) => v.id != id).toList();

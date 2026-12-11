@@ -25,7 +25,7 @@ void main() {
     await c.search('сак');
     expect(c.items.length, 1);
     expect(c.items.first.name, 'Сакура');
-    await c.search('са'); // too short -> everything again
+    await c.search('са');
     expect(c.items.length, FakeReasstaransRepository.data.length);
   });
 

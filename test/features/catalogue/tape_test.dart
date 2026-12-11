@@ -68,7 +68,7 @@ void main() {
     expect(find.textContaining('503'), findsOneWidget);
     expect(find.text('Повторить'), findsOneWidget);
 
-    repo.failWith = null; // the server is back
+    repo.failWith = null;
     await tester.tap(find.text('Повторить'));
     await tester.pump();
     await tester.pump();

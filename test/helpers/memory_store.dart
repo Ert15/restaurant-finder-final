@@ -1,6 +1,5 @@
 import 'package:restaurant_finder/core/storage/secure_store.dart';
 
-/// SecureStore that keeps the token in memory (no phone needed in tests).
 class MemoryStore extends SecureStore {
   MemoryStore([this.token]);
 

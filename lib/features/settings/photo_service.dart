@@ -5,8 +5,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:restaurant_finder/features/settings/photo_outcome.dart';
 
-/// Asks for the camera permission at the tap, takes a photo and copies it to
-/// the documents folder (NOT temporary - temporary can be wiped) (R31, R32).
 class PhotoService {
   PhotoService({ImagePicker? picker}) : _picker = picker ?? ImagePicker();
 
@@ -24,7 +22,7 @@ class PhotoService {
       maxWidth: 800,
     );
     if (shot == null) {
-      return (PhotoOutcome.cancelled, null); // user pressed Cancel
+      return (PhotoOutcome.cancelled, null);
     }
 
     final dir = await getApplicationDocumentsDirectory();

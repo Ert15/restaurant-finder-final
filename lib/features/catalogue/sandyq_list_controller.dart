@@ -3,8 +3,6 @@ import 'package:restaurant_finder/core/state/safe_notifier.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_list.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_repository.dart';
 
-/// Replaces SandyqListBloc: owns loading / error / items of the catalogue (R17).
-/// No BuildContext, no SnackBar, no Navigator in here.
 class SandyqListController extends SafeNotifier {
   SandyqListController(this._repo);
 
@@ -26,7 +24,6 @@ class SandyqListController extends SafeNotifier {
   bool get fromCache => _fromCache;
   DateTime? get savedAt => _savedAt;
 
-  /// Was FetchReasstarans in the old bloc.
   Future<void> load() async {
     final id = ++_lastRequest;
     _loading = true;
@@ -46,8 +43,6 @@ class SandyqListController extends SafeNotifier {
     safeNotify();
   }
 
-  /// Was Searchrestaurant in the old bloc. As before, a search needs more
-  /// than 2 letters; a shorter text means "show everything".
   Future<void> search(String text) async {
     final clean = text.trim();
     final effective = clean.length > 2 ? clean : '';

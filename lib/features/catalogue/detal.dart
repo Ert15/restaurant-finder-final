@@ -8,7 +8,6 @@ import 'package:restaurant_finder/features/catalogue/restaurant_with_visits.dart
 import 'package:restaurant_finder/features/collection/collection_controller.dart';
 import 'package:restaurant_finder/features/collection/visit_form_args.dart';
 
-/// Your detail screen (R19). Gets the restaurant from the route arguments.
 class Detal extends StatelessWidget {
   const Detal({super.key, required this.restaurant});
 
@@ -41,7 +40,6 @@ void _openVisitForm(BuildContext context, ReasstaransList restaurant) {
   );
 }
 
-/// Picture, name, back arrow and the "I was here" heart.
 class _Header extends StatelessWidget {
   const _Header({required this.restaurant});
 
@@ -88,7 +86,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Description, address, my visits here (F5) and the button.
 class _Body extends StatelessWidget {
   const _Body({required this.restaurant});
 
@@ -146,7 +143,6 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// One restaurant joined with my visits there (F5).
 class _VisitsSummary extends StatelessWidget {
   const _VisitsSummary({required this.restaurant});
 

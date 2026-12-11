@@ -4,8 +4,6 @@ import 'package:restaurant_finder/core/json_fields.dart';
 import 'package:restaurant_finder/core/storage/secure_store.dart';
 import 'package:restaurant_finder/features/auth/auth_repository.dart';
 
-/// Real sign-in against https://dummyjson.com/auth/login
-/// (test account: emilys / emilyspass).
 class HttpAuthRepository implements AuthRepository {
   HttpAuthRepository(this._api, this._store);
 

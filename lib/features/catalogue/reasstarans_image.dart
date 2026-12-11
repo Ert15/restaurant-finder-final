@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:restaurant_finder/core/json_fields.dart';
 
-/// The nested object {"path": "https://..."} inside "images" (R13).
 @immutable
 class ReasstaransImage {
   const ReasstaransImage({this.path});

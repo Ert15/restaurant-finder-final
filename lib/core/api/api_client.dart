@@ -8,9 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:restaurant_finder/core/api/api_exception.dart';
 import 'package:restaurant_finder/core/storage/secure_store.dart';
 
-/// The ONLY class that talks to the network (R5).
-/// Repositories give it a path, it gives back decoded JSON or throws an
-/// ApiException. Nobody else ever sees http.Response.
+/// Centralizes HTTP requests and maps responses to [ApiException]s.
 class ApiClient {
   ApiClient(
     this._http, {
@@ -21,8 +19,6 @@ class ApiClient {
     this.onUnauthorized,
   }) : _store = store;
 
-  /// The real client used by the app. main.dart calls this so that main.dart
-  /// does not need to import package:http (R10).
   factory ApiClient.real({
     required String host,
     required SecureStore store,
@@ -40,12 +36,9 @@ class ApiClient {
   final SecureStore _store;
   final String host;
 
-  /// Public APIs (countries) must not get our token.
   final bool sendToken;
   final Duration timeout;
 
-  /// Called on every 401 from an API that gets our token (F3): the app
-  /// clears the token and goes back to the login screen.
   final Future<void> Function()? onUnauthorized;
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
@@ -122,7 +115,7 @@ class ApiClient {
   }
 
   dynamic _decode(String body) {
-    if (body.trim().isEmpty) return null; // e.g. 204 No Content
+    if (body.trim().isEmpty) return null;
     try {
       return jsonDecode(body);
     } on FormatException {
@@ -130,7 +123,6 @@ class ApiClient {
     }
   }
 
-  /// Debug only: method, path, status, time. Never the token (R11).
   void _log(String method, Uri uri, int status, Stopwatch watch) {
     if (!kDebugMode) return;
     log(

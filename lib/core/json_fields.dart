@@ -1,7 +1,3 @@
-// Small helpers for reading JSON safely (R14, R15).
-// If a field has the wrong type we throw a FormatException that names the
-// field. The repository turns it into BadResponseException.
-
 T requiredField<T>(Map<String, dynamic> json, String key) {
   final value = json[key];
   if (value is T) return value;

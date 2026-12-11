@@ -28,16 +28,9 @@ Future<void> _returnToLogin(NavigatorState navigator) async {
   await navigator.pushNamedAndRemoveUntil<void>(Routes.login, (_) => false);
 }
 
-/// The COMPOSITION ROOT (R19): the only place that decides
-/// "real network" or "fakes" and names the Http... classes.
-/// (Firebase.initializeApp is gone.)
-///
-///   flutter run                                  -> real network
-///   flutter run --dart-define=USE_FAKES=true     -> no network at all
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Read everything we need BEFORE runApp -> no flash of wrong theme / screen.
   final prefs = await SharedPreferences.getInstance();
   final store = SecureStore();
   final signedIn = await store.hasToken();
@@ -66,7 +59,6 @@ Future<void> main() async {
       ApiClient.real(
         host: Env.host,
         store: store,
-        // F3: a 401 clears the token and sends the user to the login screen.
         onUnauthorized: () async {
           await store.deleteToken();
           final navigator = appNavigatorKey.currentState;

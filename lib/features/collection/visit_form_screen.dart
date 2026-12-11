@@ -9,7 +9,6 @@ import 'package:restaurant_finder/features/collection/collection_controller.dart
 import 'package:restaurant_finder/features/collection/visit.dart';
 import 'package:restaurant_finder/features/collection/visit_form_args.dart';
 
-/// Create AND edit in one screen (R24, R25).
 class VisitFormScreen extends StatefulWidget {
   const VisitFormScreen({super.key, required this.args});
 
@@ -22,7 +21,6 @@ class VisitFormScreen extends StatefulWidget {
 class _VisitFormScreenState extends State<VisitFormScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  // Controllers live in State and are disposed below.
   late final TextEditingController _name;
   late final TextEditingController _date;
   late final TextEditingController _amount;
@@ -32,7 +30,7 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
   String _address = '';
   DateTime? _visitDate;
   int _rating = 3;
-  bool _dirty = false; // did the user change anything?
+  bool _dirty = false;
   bool _saving = false;
 
   @override
@@ -75,9 +73,9 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
       context: context,
       initialDate: _visitDate ?? now,
       firstDate: DateTime(now.year - 5),
-      lastDate: now, // a visit cannot be in the future
+      lastDate: now,
     );
-    if (picked == null) return; // user pressed Cancel
+    if (picked == null) return;
     setState(() {
       _visitDate = picked;
       _date.text = dateText(picked);
@@ -109,7 +107,7 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
     try {
       final saved = await controller.save(draft);
       if (!mounted) return;
-      navigator.pop(saved); // Save NEVER asks "discard?"
+      navigator.pop(saved);
     } on ApiException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(messageFor(e))));
     } finally {
@@ -213,7 +211,6 @@ class _VisitFormScreenState extends State<VisitFormScreen> {
   Widget build(BuildContext context) {
     final isEdit = widget.args.visit != null;
 
-    // A clean form closes at once. A dirty form asks first.
     return PopScope<Object?>(
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, result) {

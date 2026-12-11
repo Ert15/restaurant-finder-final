@@ -15,7 +15,6 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  // Demo account of dummyjson.com so you can sign in right away.
   final _username = TextEditingController(text: 'emilys');
   final _password = TextEditingController(text: 'emilyspass');
 

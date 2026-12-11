@@ -11,11 +11,8 @@ import 'package:restaurant_finder/features/home/botton.dart';
 import 'package:restaurant_finder/features/settings/about_screen.dart';
 import 'package:restaurant_finder/features/settings/settings_controller.dart';
 
-/// Lets code outside the widget tree (the 401 handler) change screens.
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
-/// Replaces the old Firebase auth stream:
-/// signed in or not is decided ONCE in main() from the stored token (R28).
 class RestaurantApp extends StatelessWidget {
   const RestaurantApp({super.key, required this.startSignedIn});
 
@@ -37,7 +34,6 @@ class RestaurantApp extends StatelessWidget {
         );
       case Routes.visitForm:
         final args = settings.arguments;
-        // The form returns the saved Visit through pop.
         return MaterialPageRoute<Visit>(
           settings: settings,
           builder: (_) => VisitFormScreen(
@@ -61,7 +57,7 @@ class RestaurantApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.select<SettingsController, bool>((s) => s.darkMode);
-    const red = Color.fromRGBO(210, 49, 49, 1); // your original red
+    const red = Color.fromRGBO(210, 49, 49, 1);
 
     return MaterialApp(
       title: 'Restaurant Finder',

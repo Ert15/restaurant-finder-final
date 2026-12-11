@@ -4,17 +4,14 @@ import 'package:restaurant_finder/features/catalogue/reasstarans_list.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_page.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_repository.dart';
 
-/// Deterministic fake, no network. Can fail on demand (R7).
-/// Used with --dart-define=USE_FAKES=true and in tests.
 class FakeReasstaransRepository implements ReasstaransRepository {
   FakeReasstaransRepository({this.delay = Duration.zero});
 
   final Duration delay;
 
-  /// Set this and the next calls throw it. Null = works again.
+  /// When set, every request fails until cleared.
   ApiException? failWith;
 
-  /// true -> the answer is marked as an old saved copy.
   bool pretendOffline = false;
 
   static const List<ReasstaransList> data = [

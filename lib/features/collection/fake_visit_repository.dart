@@ -2,7 +2,6 @@ import 'package:restaurant_finder/core/api/api_exception.dart';
 import 'package:restaurant_finder/features/collection/visit.dart';
 import 'package:restaurant_finder/features/collection/visit_repository.dart';
 
-/// In-memory fake. Deterministic, can fail on demand (R7).
 class FakeVisitRepository implements VisitRepository {
   FakeVisitRepository({List<Visit>? seed, this.delay = Duration.zero})
     : _items = List<Visit>.of(seed ?? defaultSeed);
@@ -11,7 +10,7 @@ class FakeVisitRepository implements VisitRepository {
   final List<Visit> _items;
   int _nextId = 100;
 
-  /// Set this and every call throws it. Null = works again.
+  /// When set, every request fails until cleared.
   ApiException? failWith;
 
   static final List<Visit> defaultSeed = [

@@ -7,7 +7,6 @@ import 'package:restaurant_finder/features/catalogue/sandyq_list_controller.dart
 import 'package:restaurant_finder/features/catalogue/stale_banner.dart';
 import 'package:restaurant_finder/features/catalogue/tapew.dart';
 
-/// Your "Tape" screen: search + the list of restaurants.
 class Tape extends StatefulWidget {
   const Tape({super.key});
 
@@ -26,7 +25,6 @@ class _TapeState extends State<Tape> {
     super.dispose();
   }
 
-  // Wait until the user stops typing for 400 ms, then ask the API (R22).
   void _onChanged(String text) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {

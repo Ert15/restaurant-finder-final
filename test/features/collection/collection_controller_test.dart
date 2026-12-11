@@ -26,7 +26,7 @@ void main() {
 
     repo.failWith = const ServerException(500);
     await expectLater(controller.delete('1'), throwsA(isA<ServerException>()));
-    expect(controller.items.length, 2); // still there
+    expect(controller.items.length, 2);
 
     repo.failWith = null;
     await controller.delete('1');
@@ -48,7 +48,7 @@ void main() {
     );
     final saved = await controller.save(draft);
 
-    expect(saved.id, isNotNull); // the fake server gave it an id
+    expect(saved.id, isNotNull);
     expect(controller.items.length, 3);
   });
 }

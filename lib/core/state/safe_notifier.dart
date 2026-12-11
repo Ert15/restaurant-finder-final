@@ -1,9 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// A ChangeNotifier that ignores notifyListeners() after dispose().
-/// This is how we "cancel" a request when the user leaves the screen
-/// mid-flight: the answer arrives, nobody is listening, the console stays
-/// clean (R12).
+/// Ignores notifications after disposal while in-flight requests complete.
 class SafeNotifier extends ChangeNotifier {
   bool _disposed = false;
 

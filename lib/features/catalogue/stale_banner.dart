@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// "You are looking at old saved data" (R30).
 class StaleBanner extends StatelessWidget {
   const StaleBanner({super.key, required this.savedAt});
 

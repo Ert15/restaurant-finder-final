@@ -8,8 +8,6 @@ import 'package:restaurant_finder/features/collection/collection_controller.dart
 import 'package:restaurant_finder/features/collection/visit.dart';
 import 'package:restaurant_finder/features/collection/visit_form_args.dart';
 
-/// Your original list of restaurant cards (R20, R21).
-/// One column on a phone, a grid when the screen is >= 600 px wide (R29).
 class Tapew extends StatelessWidget {
   const Tapew({super.key, required this.users});
 
@@ -48,13 +46,12 @@ class _RestaurantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // select: this card rebuilds only when the visits list is replaced.
     final visits = context.select<CollectionController, List<Visit>>(
       (c) => c.items,
     );
     final joined = RestaurantWithVisits.of(restaurant, visits);
     return Card(
-      key: ValueKey(restaurant.id), // stable identity (R20)
+      key: ValueKey(restaurant.id),
       color: const Color.fromRGBO(254, 254, 254, 1),
       elevation: 10,
       margin: const EdgeInsets.all(10),
@@ -81,8 +78,6 @@ class _RestaurantCard extends StatelessWidget {
   }
 }
 
-/// The text under the picture: name + "I was here" button, description,
-/// address and how many times I have been there (F5).
 class _CardText extends StatelessWidget {
   const _CardText({required this.restaurant, required this.visitCount});
 
@@ -110,7 +105,6 @@ class _CardText extends StatelessWidget {
                   ),
                 ),
               ),
-              // The old "like" heart became "add a visit" (R9).
               IconButton(
                 tooltip: 'Я был здесь',
                 onPressed: () => Navigator.of(context).pushNamed(

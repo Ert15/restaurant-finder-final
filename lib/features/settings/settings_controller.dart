@@ -1,9 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:restaurant_finder/core/state/safe_notifier.dart';
 
-/// Dark mode, start tab, profile photo path.
-/// Saved in shared_preferences and READ BEFORE runApp -> no flash of the
-/// wrong theme (R20, R32).
 class SettingsController extends SafeNotifier {
   SettingsController(SharedPreferences prefs)
     : _prefs = prefs,

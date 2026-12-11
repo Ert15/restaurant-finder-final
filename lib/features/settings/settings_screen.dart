@@ -33,7 +33,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       case PhotoOutcome.saved:
         if (path != null) await settings.setPhotoPath(path);
       case PhotoOutcome.cancelled:
-        break; // nothing to do
+        break;
       case PhotoOutcome.denied:
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Для фото нужен доступ к камере.')),

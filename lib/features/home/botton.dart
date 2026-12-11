@@ -6,8 +6,6 @@ import 'package:restaurant_finder/features/collection/visit_count_badge.dart';
 import 'package:restaurant_finder/features/settings/settings_controller.dart';
 import 'package:restaurant_finder/features/settings/settings_screen.dart';
 
-/// Your `Botton` shell with the bottom bar. The Map tab is gone,
-/// "Like" became "Мои визиты", "Profil" became settings + profile.
 class Botton extends StatefulWidget {
   const Botton({super.key});
 
@@ -16,7 +14,6 @@ class Botton extends StatefulWidget {
 }
 
 class _BottonState extends State<Botton> {
-  // The start tab comes from the saved settings (R32).
   late int _index = context.read<SettingsController>().startTab;
 
   @override

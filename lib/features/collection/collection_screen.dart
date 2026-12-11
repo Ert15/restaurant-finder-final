@@ -117,7 +117,6 @@ class CollectionScreen extends StatelessWidget {
       ),
       body: ListStateView(
         loading: c.loading,
-        // With saved visits on screen the error becomes a banner (F9).
         error: c.items.isEmpty ? c.error : null,
         isEmpty: c.items.isEmpty,
         emptyText: 'Пока нет визитов.',
@@ -141,7 +140,6 @@ class CollectionScreen extends StatelessWidget {
   }
 }
 
-/// The visits on screen are the last ones we got; the reload failed (F9).
 class _OfflineBanner extends StatelessWidget {
   const _OfflineBanner({required this.error, required this.onRetry});
 

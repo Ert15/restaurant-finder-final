@@ -13,7 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/memory_store.dart';
 
-/// The whole app on fakes, started signed in or signed out.
 Future<Widget> buildApp({required bool signedIn}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -47,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Войти'), findsOneWidget);
-    expect(find.text('Home'), findsNothing); // the app is behind the gate
+    expect(find.text('Home'), findsNothing);
   });
 
   testWidgets('a token: the app opens signed in, with the bottom bar', (

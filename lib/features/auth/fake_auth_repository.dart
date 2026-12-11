@@ -2,7 +2,6 @@ import 'package:restaurant_finder/core/api/api_exception.dart';
 import 'package:restaurant_finder/core/storage/secure_store.dart';
 import 'package:restaurant_finder/features/auth/auth_repository.dart';
 
-/// Accepts any login. Can fail on demand.
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository(this._store, {this.delay = Duration.zero});
 

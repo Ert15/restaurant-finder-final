@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:restaurant_finder/core/json_fields.dart';
 
-/// One visit to a restaurant that the user saves. Replaces the old `like`
-/// flag: now it is real data on the server (R9, R13). 8 fields, immutable.
 @immutable
 class Visit {
   const Visit({
@@ -25,7 +23,6 @@ class Visit {
   final int rating; // 1..5
   final String notes;
 
-  /// Derived value lives HERE, never in build() (R16).
   bool get isGreat => rating >= 4;
 
   factory Visit.fromJson(Map<String, dynamic> json) => Visit(

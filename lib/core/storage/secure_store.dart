@@ -1,6 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// The token lives here and nowhere else (R29).
 class SecureStore {
   SecureStore([FlutterSecureStorage? storage])
     : _storage = storage ?? const FlutterSecureStorage();

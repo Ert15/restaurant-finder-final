@@ -8,21 +8,16 @@ import 'package:restaurant_finder/features/catalogue/reasstarans_list.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_page.dart';
 import 'package:restaurant_finder/features/catalogue/reasstarans_repository.dart';
 
-/// The real catalogue: your Sandyq API (replaces the old PostRepository).
 /// The answer looks like {"data": [ {id, name, description, address, images:[{path}]} ]}.
 class HttpReasstaransRepository implements ReasstaransRepository {
   HttpReasstaransRepository(this._api, this._cacheDir, {required this.path});
 
   final ApiClient _api;
 
-  /// Folder for the cache file (documents folder in the app, a temp one in tests).
   final Future<Directory> Function() _cacheDir;
 
-  /// e.g. "/api/items"
   final String path;
 
-  /// Name of the query parameter the API uses for searching.
-  /// CHECK IT IN POSTMAN and change it here if your API uses another one.
   static const String searchParam = 'search';
   static const String _cacheFile = 'restaurants_cache.json';
 
@@ -38,11 +33,11 @@ class HttpReasstaransRepository implements ReasstaransRepository {
       if (text.isEmpty) await _writeCache(items);
       return ReasstaransPage(items: items);
     } on NotFoundException {
-      return const ReasstaransPage(items: []); // nothing found is not an error
+      return const ReasstaransPage(items: []);
     } on NoConnectionException {
       if (text.isNotEmpty) rethrow;
       final cached = await _readCache();
-      if (cached == null) rethrow; // honest offline view
+      if (cached == null) rethrow;
       return cached;
     }
   }
@@ -87,7 +82,7 @@ class HttpReasstaransRepository implements ReasstaransRepository {
         savedAt: dateField(data, 'savedAt'),
       );
     } on FormatException {
-      return null; // a broken cache file = no cache
+      return null;
     }
   }
 }
