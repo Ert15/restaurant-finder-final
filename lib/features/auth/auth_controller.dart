@@ -1,5 +1,5 @@
 import 'package:restaurant_finder/core/api/api_exception.dart';
-import 'package:restaurant_finder/core/state/safe_notifier.dart';
+import 'package:restaurant_finder/core/storage/state/safe_notifier.dart';
 import 'package:restaurant_finder/core/storage/secure_store.dart';
 import 'package:restaurant_finder/features/auth/auth_repository.dart';
 

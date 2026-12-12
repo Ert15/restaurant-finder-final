@@ -66,9 +66,9 @@ See [docs/decisions.md](docs/decisions.md).
 - [ ] 6. GitHub Releases include v1.0.0 and v1.1.0 or later, with a version bump.
 - [x] 7. Application ID, app name, icon, and splash screen are final.
 - [x] 8. Release signing is configured without committing key files.
-- [ ] 9. Signing-certificate proof is archived in `docs/`.
+- [x] 9. Signing-certificate proof is archived in `docs/`.
 - [x] 10. Required INTERNET and camera permissions/privacy text are present.
-- [ ] 11. Signed arm64 APK is built with obfuscation and archived symbols.
+- [x] 11. Signed arm64 APK is built with obfuscation and archived symbols.
 - [ ] 12. APK is installed on a real phone over mobile data.
 - [ ] 13. About-screen release screenshot is in `docs/`.
 - [ ] 14. Four screenshots and a two-minute screen recording are included.

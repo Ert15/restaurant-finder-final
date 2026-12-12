@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:restaurant_finder/core/state/safe_notifier.dart';
+import 'package:restaurant_finder/core/storage/state/safe_notifier.dart';
 
 class SettingsController extends SafeNotifier {
   SettingsController(SharedPreferences prefs)

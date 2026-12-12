@@ -8,6 +8,8 @@ import 'package:restaurant_finder/features/catalogue/fake_reasstarans_repository
 import 'package:restaurant_finder/features/catalogue/sandyq_list_controller.dart';
 import 'package:restaurant_finder/features/collection/collection_controller.dart';
 import 'package:restaurant_finder/features/collection/fake_visit_repository.dart';
+import 'package:restaurant_finder/features/map/fake_geocoder.dart';
+import 'package:restaurant_finder/features/map/geocoder.dart';
 import 'package:restaurant_finder/features/settings/settings_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +24,7 @@ Future<Widget> buildApp({required bool signedIn}) async {
       ChangeNotifierProvider<SettingsController>.value(
         value: SettingsController(prefs),
       ),
+      Provider<Geocoder>.value(value: FakeGeocoder()),
       ChangeNotifierProvider<AuthController>(
         create: (_) => AuthController(
           FakeAuthRepository(store),

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:restaurant_finder/features/catalogue/tape.dart';
 import 'package:restaurant_finder/features/collection/collection_screen.dart';
 import 'package:restaurant_finder/features/collection/visit_count_badge.dart';
+import 'package:restaurant_finder/features/map/map_screen.dart';
 import 'package:restaurant_finder/features/settings/settings_controller.dart';
 import 'package:restaurant_finder/features/settings/settings_screen.dart';
 
@@ -21,7 +22,12 @@ class _BottonState extends State<Botton> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [Tape(), CollectionScreen(), SettingsScreen()],
+        children: const [
+          Tape(),
+          CollectionScreen(),
+          MapScreen(),
+          SettingsScreen(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
@@ -35,6 +41,7 @@ class _BottonState extends State<Botton> {
             icon: VisitCountBadge(child: Icon(Icons.favorite)),
             label: 'Визиты',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Карта'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),

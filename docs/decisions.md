@@ -16,3 +16,4 @@ One line each: decision — owner — rejected alternative.
 12. Settings are read before `runApp` — Ert15 — alternative: read them in `initState` (the wrong theme flashes for one frame).
 13. The join of restaurant + visits is a model (`RestaurantWithVisits`), not widget code — Ert15 — alternative: loops in `build` (cannot be unit-tested).
 14. The catalogue is cached in a file with the save time; visits are not cached — Ert15 — alternative: cache both (a stale "delete" or "edit" would confuse the user).
+15. The map uses `flutter_map` with OpenStreetMap tiles and a `Geocoder` interface (platform geocoding, fake in tests) — Ert15 — alternative: Google Maps (needs an API key that must not be committed, and a Google account project).

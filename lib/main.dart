@@ -21,6 +21,8 @@ import 'package:restaurant_finder/features/collection/collection_controller.dart
 import 'package:restaurant_finder/features/collection/fake_visit_repository.dart';
 import 'package:restaurant_finder/features/collection/http_visit_repository.dart';
 import 'package:restaurant_finder/features/collection/visit_repository.dart';
+import 'package:restaurant_finder/features/map/fake_geocoder.dart';
+import 'package:restaurant_finder/features/map/geocoder.dart';
 import 'package:restaurant_finder/features/settings/settings_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -39,12 +41,14 @@ Future<void> main() async {
   final AuthRepository auth;
   final ReasstaransRepository restaurants;
   final VisitRepository visits;
+  final Geocoder geocoder;
 
   if (Env.useFakes || kIsWeb) {
     const pause = Duration(milliseconds: 400);
     auth = FakeAuthRepository(store, delay: pause);
     restaurants = FakeReasstaransRepository(delay: pause);
     visits = FakeVisitRepository(delay: pause);
+    geocoder = FakeGeocoder();
   } else {
     auth = HttpAuthRepository(
       ApiClient.real(host: 'dummyjson.com', store: store, sendToken: false),
@@ -69,12 +73,14 @@ Future<void> main() async {
       ),
       basePath: Env.basePath,
     );
+    geocoder = const PlatformGeocoder();
   }
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider<SettingsController>.value(value: settings),
+        Provider<Geocoder>.value(value: geocoder),
         ChangeNotifierProvider<AuthController>(
           create: (_) => AuthController(auth, store, signedIn: signedIn),
         ),

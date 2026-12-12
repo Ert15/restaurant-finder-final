@@ -11,7 +11,6 @@ final class NoConnectionException extends ApiException {
   const NoConnectionException() : super('No connection to the server');
 }
 
-/// TLS certificate verification failed; the configured API host may be wrong.
 final class TlsHandshakeException extends ApiException {
   const TlsHandshakeException()
     : super('The server certificate is not valid for this host');
